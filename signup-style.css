@@ -1,0 +1,198 @@
+/* ===== JobConnect Signup – dark blue glass design (CSS only) ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', 'Inter', Tahoma, Arial, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    background:
+        radial-gradient(900px 500px at 12% 105%, rgba(0, 140, 255, .35), transparent 60%),
+        radial-gradient(700px 500px at 85% -10%, rgba(0, 110, 255, .30), transparent 60%),
+        linear-gradient(135deg, #020b24 0%, #04164a 45%, #031035 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; filter: blur(22px);
+    background: linear-gradient(90deg, transparent 0 8%, rgba(40,110,255,.10) 8% 20%, transparent 20% 26%, rgba(40,110,255,.08) 26% 40%, transparent 40% 100%);
+}
+a { text-decoration: none; }
+
+.app-container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 28px 48px 40px; }
+
+/* ---------- header ---------- */
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.logo {
+    font-size: 55px; font-weight: 800; letter-spacing: -1px;
+    color: #fff;
+}
+.nav-buttons { display: flex; gap: 12px; }
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 22px; border-radius: 30px; font-weight: 700; font-size: 15px; cursor: pointer;
+    border: 1px solid rgba(80,150,255,.5); color: #fff; background: rgba(8,28,95,.55);
+    font-family: inherit; transition: .2s;
+}
+.btn:hover { background: rgba(21,120,255,.3); }
+.nav-buttons .btn-primary { display: none; }
+
+/* ---------- layout ---------- */
+.main-layout { display: grid; grid-template-columns: 1fr 640px; grid-template-rows: auto 1fr; column-gap: 60px; align-items: start; }
+.left-content { display: contents; }
+
+/* left: hero text */
+.hero-section { grid-column: 1; grid-row: 1; align-self: start; padding-top: 70px; background: none !important; border: 0; }
+.hero-section h1 {
+    font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -.5px; margin-bottom: 22px;
+    color: #fff;
+}
+.hero-section p { font-size: 22px; line-height: 1.5; color: #c9dcff; max-width: 520px; }
+.hero-section p::before {
+    content: ""; display: block; width: 330px; height: 3px; margin-bottom: 26px; border-radius: 3px;
+    background: linear-gradient(90deg, #1597ff, transparent); box-shadow: 0 0 14px rgba(21,151,255,.9);
+}
+.section-title { display: none; }
+
+/* left: benefit tiles + login box */
+.right-sidebar { grid-column: 1; grid-row: 2; align-self: start; margin-top: 40px; }
+.widget-box { background: none; border: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; box-shadow: none; }
+.widget-box h4 { display: none; }
+.widget-item {
+    width: 165px; min-height: 140px; padding: 14px 12px; gap: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #e6f0ff;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(80,150,255,.35); border-radius: 20px;
+    backdrop-filter: blur(8px); box-shadow: inset 0 0 20px rgba(21,120,255,.12);
+}
+.widget-item:nth-of-type(n+4) { display: none; }
+.widget-item i { font-size: 30px; color: #1597ff; }
+.cta-card { margin-top: 30px; padding: 0; background: none; border: 0; box-shadow: none; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cta-card h4 { font-size: 16px; font-weight: 600; color: #c9dcff; }
+.cta-card p { display: none; }
+.cta-card .btn { width: auto !important; padding: 8px 20px; }
+
+/* alerts: floating message on top */
+.alert-success, .alert-error {
+    position: fixed; z-index: 50; top: 16px; left: 50%; transform: translateX(-50%);
+    width: min(720px, calc(100% - 28px)); padding: 14px 18px; border-radius: 14px; font-size: 14.5px; line-height: 1.45;
+    backdrop-filter: blur(10px); box-shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+.alert-success { background: rgba(6,70,50,.92); border: 1px solid rgba(16,185,129,.7); color: #c9fbe6; }
+.alert-error   { background: rgba(90,15,25,.92); border: 1px solid rgba(239,68,68,.7); color: #ffdada; }
+.alert-success i, .alert-error i { margin-right: 6px; }
+
+/* ---------- the glass card ---------- */
+body .form-card {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center;
+    padding: 22px 28px 26px; border-radius: 36px; margin: 0;
+    background: linear-gradient(160deg, rgba(20,60,150,.55), rgba(5,25,80,.65));
+    border: 1.5px solid rgba(60,150,255,.6);
+    box-shadow: 0 0 40px rgba(21,120,255,.35), inset 0 0 30px rgba(21,120,255,.12);
+    backdrop-filter: blur(14px);
+}
+
+/* section labels ("Register as", "Choose your plan") */
+body .form-card form > label,
+body .form-card #planBlock > label {
+    display: block !important; color: #fff !important; font-size: 17px !important; font-weight: 700 !important; margin-bottom: 10px !important;
+}
+body .form-card form > label { display: none !important; }   /* "Register as" is replaced by the tabs */
+body .form-card #planBlock > label::before {
+    content: "\f521"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #ffc531; margin-right: 10px; font-size: 20px;
+}
+
+/* tabs (Job Seeker / Employer) */
+.role-selector {
+    display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 22px;
+    border-radius: 40px; overflow: hidden; background: rgba(5,20,70,.7); border: 1px solid rgba(80,150,255,.35);
+}
+.role-option {
+    display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer;
+    height: 58px; font-size: 19px; font-weight: 700; color: #dce9ff; border-radius: 40px; transition: .25s;
+}
+.role-option input { position: absolute; opacity: 0; pointer-events: none; }
+.role-option i { font-size: 21px; }
+.role-option:has(input:checked) {
+    background: linear-gradient(90deg, #0b7cff, #12a8ff); color: #fff; box-shadow: 0 0 22px rgba(18,150,255,.7);
+}
+
+/* form fields */
+.form-group { margin-bottom: 13px; }
+.form-row { display: block; }
+.form-row .form-group { width: 100%; }
+.form-group label { display: block; font-size: 16.5px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+body .form-card .form-control {
+    width: 100%; height: 50px; padding: 0 16px 0 54px; border-radius: 16px;
+    background-color: rgba(8,28,95,.65); border: 1px solid rgba(80,150,255,.35);
+    color: #fff; font-size: 16.5px; font-family: inherit; outline: 0;
+    background-repeat: no-repeat; background-position: 18px center; background-size: 20px;
+    transition: border-color .2s, box-shadow .2s;
+}
+body .form-card .form-control::placeholder { color: #8fa9d9; }
+body .form-card .form-control:focus { border-color: #1597ff; box-shadow: 0 0 0 3px rgba(21,151,255,.25); }
+body .form-card .form-control:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 9999s ease-in-out 0s; }
+/* icons inside the fields */
+body .form-card input[name="name"] {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e6f0ff'><circle cx='12' cy='7' r='5'/><path d='M2 22c0-5.5 4.5-9 10-9s10 3.5 10 9z'/></svg>");
+}
+body .form-card input[type="email"] {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e6f0ff'><path d='M2 5h20v14H2z M2 6l10 7 10-7' /><path d='M3 6l9 7 9-7' fill='none' stroke='%23081c5f' stroke-width='1.6'/></svg>");
+}
+body .form-card input[type="password"] {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e6f0ff'><rect x='4' y='10' width='16' height='12' rx='2'/><path d='M7 10V7a5 5 0 0 1 10 0v3' fill='none' stroke='%23e6f0ff' stroke-width='2.4'/></svg>");
+}
+
+/* plans */
+body .form-card .plan-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+body .form-card .plan-box {
+    position: relative; gap: 2px; padding: 12px 10px 12px 44px; text-align: left; border-radius: 18px;
+    background: rgba(8,28,95,.55); border: 1px solid rgba(80,150,255,.35);
+}
+body .form-card .plan-box::before {
+    content: ""; position: absolute; left: 12px; top: 13px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #8fb4ff;
+}
+body .form-card .plan-name { font-size: 17px; font-weight: 700; color: #fff; }
+body .form-card .plan-price { font-size: 21px; font-weight: 800; color: #fff; margin-left: -32px; }
+body .form-card .plan-price small { font-size: 13px; font-weight: 500; color: #cfe0ff; }
+body .form-card .plan-info { font-size: 12.5px; color: #e6f0ff; margin-left: -32px; line-height: 1.5; }
+body .form-card .plan-option input:checked + .plan-box {
+    border: 1.5px solid #1597ff; background: linear-gradient(160deg, rgba(15,110,255,.35), rgba(8,40,120,.6));
+    box-shadow: 0 0 20px rgba(21,151,255,.55), inset 0 0 14px rgba(21,151,255,.15);
+}
+body .form-card .plan-option input:checked + .plan-box::before { border-color: #1597ff; background: radial-gradient(circle, #fff 0 4px, #1597ff 5px); }
+
+/* terms text + button */
+body .form-card form > div[style*="font-size:13px"] { color: #a9c3f5 !important; font-size: 12.5px !important; text-align: center; margin: 14px 0 0 !important; order: 2; line-height: 1.5; }
+body .form-card form > div[style*="font-size:13px"] a { color: #1597ff !important; }
+body .form-card form { display: flex; flex-direction: column; }
+body .form-card form > * { order: 0; }
+body .form-card #signupBtn {
+    order: 1; width: 100% !important; height: 54px; padding: 0 !important; font-size: 19px !important; border-radius: 30px; border: 0;
+    background: linear-gradient(90deg, #0b7cff, #12a8ff); box-shadow: 0 6px 24px rgba(18,150,255,.55); color: #fff;
+}
+body .form-card #signupBtn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(18,150,255,.75); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1250px) {
+    .app-container { padding: 24px 28px 36px; }
+    .main-layout { grid-template-columns: 1fr 560px; grid-template-rows: auto 1fr; column-gap: 36px; }
+    .hero-section h1 { font-size: 34px; }
+    .widget-item { width: 140px; }
+}
+@media (max-width: 1000px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .hero-section, .right-sidebar, body .form-card { grid-column: 1; grid-row: auto; }
+    .hero-section { padding-top: 10px; margin-bottom: 24px; }
+    .right-sidebar { order: 3; margin-top: 30px; }
+    .widget-box { display: none; }
+    body .form-card { max-width: 640px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+    .app-container { padding: 16px 14px 30px; }
+    .logo { font-size: 34px; }
+    .hero-section h1 { font-size: 28px; }
+    .hero-section p { font-size: 16px; }
+    body .form-card { padding: 16px; border-radius: 26px; }
+    .role-option { font-size: 15px; height: 50px; }
+    body .form-card .plan-selector { grid-template-columns: 1fr; }
+}

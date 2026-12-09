@@ -1,0 +1,586 @@
+/* =====================================
+   JOBCONNECT CAREER ADVICE ADMIN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 260px;
+    background: #111e35;
+    padding: 25px 15px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    border-right: 1px solid #263750;
+}
+
+.admin-logo {
+    text-align: center;
+    padding: 10px 0 30px;
+}
+
+.admin-logo h2 {
+    color: #0284c7;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    margin-bottom: 10px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    text-decoration: none;
+    color: #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25);
+}
+
+.nav-links a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.nav-links .logout-link {
+    color: #fb7185;
+}
+
+.nav-links .logout-link:hover {
+    background: #991b1b;
+    color: #ffffff;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 35px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 22px;
+}
+
+.header-title h1 {
+    font-size: 29px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.header-title p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   SUCCESS AND ERROR MESSAGES
+===================================== */
+
+.alert {
+    padding: 15px 18px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #064e3b;
+    color: #a7f3d0;
+    border: 1px solid #059669;
+}
+
+.alert-error {
+    background: #7f1d1d;
+    color: #fecaca;
+    border: 1px solid #dc2626;
+}
+
+.alert i {
+    margin-right: 8px;
+}
+
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 27px;
+    border-radius: 15px;
+    border: 1px solid #38bdf8;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.total-card {
+    background: linear-gradient(135deg, #075985, #0284c7);
+}
+
+.published-card {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+}
+
+.draft-card {
+    background: linear-gradient(135deg, #312e81, #4f46e5);
+}
+
+.stat-card i {
+    font-size: 27px;
+    margin-bottom: 17px;
+    color: #ffffff;
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    margin-bottom: 12px;
+    color: #dbeafe;
+    letter-spacing: 0.7px;
+}
+
+.stat-card p {
+    font-size: 34px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+
+/* =====================================
+   FORM AND TABLE CONTAINERS
+===================================== */
+
+.form-section,
+.table-section {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.form-section h2,
+.table-section h2 {
+    font-size: 21px;
+    font-weight: 650;
+    color: #f8fafc;
+    margin-bottom: 25px;
+}
+
+.form-section h2 i,
+.table-section h2 i {
+    color: #38bdf8;
+    margin-right: 9px;
+}
+
+
+/* =====================================
+   FORM GRID
+===================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   INPUT, SELECT AND TEXTAREA
+===================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    outline: none;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 160px;
+    line-height: 1.6;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================
+   ADD ARTICLE BUTTON
+===================================== */
+
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #0369a1, #075985);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+}
+
+
+/* =====================================
+   ARTICLES TABLE
+===================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.data-table thead {
+    background: #0f172a;
+}
+
+.data-table th {
+    color: #38bdf8;
+    padding: 17px 15px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #334155;
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.data-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+    background: #263449;
+}
+
+.no-data {
+    text-align: center;
+    color: #94a3b8 !important;
+    padding: 30px !important;
+}
+
+
+/* =====================================
+   ARTICLE STATUS BADGES
+===================================== */
+
+.badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge.published {
+    background: #064e3b;
+    color: #6ee7b7;
+    border: 1px solid #059669;
+}
+
+.badge.draft {
+    background: #713f12;
+    color: #fde68a;
+    border: 1px solid #d97706;
+}
+
+
+/* =====================================
+   EDIT AND DELETE BUTTONS
+===================================== */
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 3px;
+    transition: all 0.3s ease;
+}
+
+.btn-action.edit {
+    background: #0369a1;
+    color: #ffffff;
+}
+
+.btn-action.edit:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+.btn-action.delete {
+    background: #b91c1c;
+    color: #ffffff;
+}
+
+.btn-action.delete:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   RESPONSIVE TABLET DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 230px;
+    }
+
+    .main-content {
+        margin-left: 230px;
+        width: calc(100% - 230px);
+        padding: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+    .admin-container {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+        padding: 18px;
+    }
+
+    .admin-logo {
+        padding-bottom: 18px;
+    }
+
+    .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+    }
+
+    .nav-links li {
+        margin-bottom: 0;
+    }
+
+    .nav-links a {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+    }
+
+    .header-title h1 {
+        font-size: 23px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-section,
+    .table-section {
+        padding: 18px;
+    }
+
+    .form-section h2,
+    .table-section h2 {
+        font-size: 18px;
+    }
+
+    .btn-submit {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE DESIGN
+===================================== */
+
+@media (max-width: 400px) {
+
+    .nav-links {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .header-title h1 {
+        font-size: 20px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+}

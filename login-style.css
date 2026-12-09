@@ -1,0 +1,189 @@
+/* ===== JobConnect Login – dark blue glass design (CSS only) ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { min-height: 100%; }
+
+body {
+    font-family: 'Segoe UI', 'Inter', Tahoma, Arial, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 36px 48px;
+    background:
+        radial-gradient(900px 500px at 12% 105%, rgba(0,140,255,.35), transparent 60%),
+        radial-gradient(700px 500px at 88% -10%, rgba(0,110,255,.30), transparent 60%),
+        linear-gradient(135deg, #020b24 0%, #04164a 45%, #031035 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; filter: blur(22px);
+    background: linear-gradient(90deg, transparent 0 8%, rgba(40,110,255,.10) 8% 20%, transparent 20% 26%, rgba(40,110,255,.08) 26% 40%, transparent 40% 100%);
+}
+a { text-decoration: none; }
+
+.login-card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 1400px;
+    display: grid; grid-template-columns: 1fr 600px; gap: 70px; align-items: center;
+    background: none; box-shadow: none; border: 0; border-radius: 0;
+}
+
+/* ---------- LEFT ---------- */
+.login-left { background: none !important; padding: 0; }
+.login-left::before { display: none; }
+.brand {
+    font-size: 51px; font-weight: 800; letter-spacing: -1px; line-height: 1; margin-bottom: 36px;
+    color: #fff;
+}
+.tagline {
+    font-size: 40px; font-weight: 800; line-height: 1.2; letter-spacing: -.5px; margin-bottom: 18px;
+    color: #fff;
+}
+.tagline::after {
+    content: ""; display: block; width: 330px; height: 3px; margin-top: 26px; border-radius: 3px;
+    background: linear-gradient(90deg, #1597ff, transparent); box-shadow: 0 0 14px rgba(21,151,255,.9);
+}
+.feature-list { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
+.feature-list li { display: flex; align-items: center; gap: 18px; font-size: 20px; color: #e6f0ff; }
+.feat-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(8,28,95,.8); border: 1px solid rgba(80,150,255,.4);
+    box-shadow: inset 0 0 14px rgba(21,120,255,.25);
+    color: #1597ff; font-size: 22px;
+}
+.left-art { display: none; }
+
+/* ---------- RIGHT (glass card) ---------- */
+.login-right {
+    padding: 28px 34px 30px; border-radius: 36px;
+    background: linear-gradient(160deg, rgba(20,60,150,.55), rgba(5,25,80,.65));
+    border: 1.5px solid rgba(60,150,255,.6);
+    box-shadow: 0 0 40px rgba(21,120,255,.35), inset 0 0 30px rgba(21,120,255,.12);
+    backdrop-filter: blur(14px);
+}
+/* big icon + title on top of the card */
+.login-right::before {
+    content: "\f0b1"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+    display: block; text-align: center; font-size: 52px; color: #1597ff; margin-bottom: 8px;
+    text-shadow: 0 0 22px rgba(21,151,255,.6);
+}
+.auth-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-bottom: 20px; }
+.auth-tabs::before {
+    content: "Login to JobConnect"; display: block; width: 100%; text-align: center;
+    font-size: 30px; font-weight: 800; margin-bottom: 4px;
+}
+.auth-tabs::after {
+    content: "Enter your details to access your account"; order: 1; display: block; width: 100%; text-align: center;
+    font-size: 15px; color: #cfe0ff; margin: 0 0 16px;
+}
+.auth-tab {
+    order: 2; flex: 1 1 45%; max-width: 48%; text-align: center; padding: 11px 0;
+    font-size: 15px; font-weight: 700; color: #dce9ff; border-radius: 30px;
+    background: rgba(5,20,70,.7); border: 1px solid rgba(80,150,255,.35); margin: 0 3px;
+    transition: .2s;
+}
+.auth-tab.active { background: linear-gradient(90deg, #0b7cff, #12a8ff); color: #fff; box-shadow: 0 0 18px rgba(18,150,255,.6); border-color: transparent; }
+.auth-tab:not(.active):hover { background: rgba(21,120,255,.25); }
+
+.alert-error {
+    background: rgba(90,15,25,.75); border: 1px solid rgba(239,68,68,.7); color: #ffd6d6;
+    padding: 12px 14px; border-radius: 14px; font-size: 14px; margin-bottom: 16px; line-height: 1.4;
+}
+
+/* Job Seeker / Employer choice */
+body .login-as { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+body .login-as span {
+    padding: 12px 8px; border-radius: 16px; font-size: 15px; font-weight: 700; color: #dce9ff;
+    background: rgba(8,28,95,.65); border: 1px solid rgba(80,150,255,.35);
+}
+body .login-as input:checked + span {
+    border-color: #1597ff; color: #fff; background: linear-gradient(160deg, rgba(15,110,255,.45), rgba(8,40,120,.6));
+    box-shadow: 0 0 18px rgba(21,151,255,.5);
+}
+
+/* fields */
+.form-group { margin-bottom: 14px; position: relative; }
+/* field icons (font icons: they stay visible even when the browser auto-fills the field) */
+.form-group::before {
+    font-family: "Font Awesome 6 Free"; font-weight: 900; color: #fff; font-size: 20px;
+    position: absolute; left: 20px; top: 28px; transform: translateY(-50%); z-index: 2; pointer-events: none;
+}
+.form-group:has(#email)::before { content: "\f0e0"; }
+.form-group:has(#password)::before { content: "\f023"; }
+.form-group label { display: none; }
+.form-control {
+    width: 100%; height: 56px; padding: 0 16px 0 58px; border-radius: 20px;
+    background-color: rgba(8,28,95,.65); border: 1px solid rgba(80,150,255,.4);
+    color: #fff; font-size: 18px; font-family: inherit; outline: 0;
+    transition: border-color .2s, box-shadow .2s;
+}
+.form-control::placeholder { color: #8fa9d9; }
+.form-control:focus { border-color: #1597ff; box-shadow: 0 0 0 3px rgba(21,151,255,.25); }
+.form-control:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 9999s ease-in-out 0s; }
+.pass-wrap { position: relative; }
+.pass-wrap .form-control {
+    padding-right: 56px;
+}
+.eye-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; background: none; border: 0; cursor: pointer; color: #dce9ff; font-size: 20px;
+}
+.eye-btn:hover { color: #1597ff; }
+
+.form-options { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 18px; font-size: 16px; }
+.remember { display: flex; align-items: center; gap: 12px; color: #fff; cursor: pointer; }
+.remember input {
+    appearance: none; -webkit-appearance: none; width: 26px; height: 26px; border-radius: 6px; cursor: pointer;
+    background: rgba(8,28,95,.65); border: 1.5px solid rgba(120,170,255,.7); display: inline-grid; place-content: center;
+}
+.remember input:checked { background: #1597ff; border-color: #1597ff; }
+.remember input:checked::after { content: "\2713"; color: #fff; font-size: 17px; font-weight: 700; }
+.forgot { color: #1597ff; font-weight: 600; }
+.forgot:hover { text-decoration: underline; }
+
+.login-btn {
+    width: 100%; height: 58px; border-radius: 30px; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 21px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: linear-gradient(90deg, #0b7cff, #12a8ff); box-shadow: 0 6px 24px rgba(18,150,255,.55);
+    transition: transform .15s, box-shadow .2s;
+}
+.login-btn::before { content: "\f090"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 20px; }
+.login-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(18,150,255,.75); }
+
+/* OR line after the button */
+.login-form::after {
+    content: "OR"; display: flex; align-items: center; gap: 14px; margin: 20px 0 6px;
+    color: #cfe0ff; font-size: 14px; justify-content: center;
+    background: linear-gradient(rgba(120,170,255,.35), rgba(120,170,255,.35)) center / 100% 1px no-repeat;
+}
+.login-form { display: block; }
+
+.bottom-text {
+    margin-top: 14px; padding: 15px 10px; text-align: center; font-size: 16px; color: #fff;
+    border-radius: 20px; background: rgba(8,28,95,.45); border: 1px solid rgba(80,150,255,.5);
+}
+.bottom-text a { color: #1597ff; font-weight: 700; margin-left: 6px; }
+.bottom-text a::after { content: " \2192"; }
+.bottom-text a:hover { text-decoration: underline; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1250px) {
+    body { padding: 28px; }
+    .login-card { grid-template-columns: 1fr 520px; gap: 40px; }
+    .brand { font-size: 40px; }
+    .tagline { font-size: 30px; }
+}
+@media (max-width: 960px) {
+    .login-card { grid-template-columns: 1fr; gap: 30px; max-width: 620px; }
+    .login-left { text-align: center; }
+    .tagline::after { margin-left: auto; margin-right: auto; }
+    .feature-list { display: none; }
+}
+@media (max-width: 520px) {
+    body { padding: 16px 12px; }
+    .brand { font-size: 34px; margin-bottom: 20px; }
+    .tagline { font-size: 24px; }
+    .login-right { padding: 20px 16px 22px; border-radius: 26px; }
+}
